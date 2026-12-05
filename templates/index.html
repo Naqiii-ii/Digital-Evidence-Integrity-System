@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Evidence Integrity System</title>
 </head>
+
 <body>
 
     <header>
@@ -13,6 +15,7 @@
     </header>
 
     <main>
+
         <h2>Welcome to DEIS</h2>
         <p>Protect, encrypt, and verify your digital evidence.</p>
 
@@ -32,6 +35,7 @@
         <hr>
 
         <h2>Security Features</h2>
+
         <h3>SHA-256 Hashing</h3>
         <p>Generate unique digital fingerprints for evidence files.</p>
 
@@ -46,27 +50,62 @@
         <h2>Evidence Records</h2>
 
         {% if records %}
-            {% for record in records %}
-                <section>
-                    <h3>{{ record["filename"] }}</h3>
-                    <p><strong>ID:</strong> {{ record["id"] }}</p>
-                    <p><strong>SHA-256:</strong> {{ record["file_hash"] }}</p>
-                    <p><strong>Uploaded:</strong> {{ record["created_at"] }}</p>
 
-                    {% if record["stored_filename"] %}
+            {% for record in records %}
+
+                <section>
+
+                    <h3>{{ record["filename"] }}</h3>
+
+                    <p>
+                        <strong>ID:</strong>
+                        {{ record["id"] }}
+                    </p>
+
+                    <p>
+                        <strong>SHA-256:</strong>
+                        {{ record["file_hash"] }}
+                    </p>
+
+                    <p>
+                        <strong>Uploaded:</strong>
+                        {{ record["created_at"] }}
+                    </p>
+
+                    {% if record["encrypted_filename"] %}
+
+                        <p>Encrypted Evidence: Available</p>
+
                         <form method="POST"
                               action="{{ url_for('main.verify_evidence', evidence_id=record['id']) }}">
-                            <button type="submit">Verify Evidence</button>
+
+                            <button type="submit">
+                                Verify Evidence
+                            </button>
+
                         </form>
+
                     {% else %}
-                        <p>Re-upload this older evidence to enable verification.</p>
+
+                        <p>
+                            Encrypted evidence not available.
+                            Please upload again.
+                        </p>
+
                     {% endif %}
+
                 </section>
+
                 <hr>
+
             {% endfor %}
+
         {% else %}
+
             <p>No evidence uploaded yet.</p>
+
         {% endif %}
+
     </main>
 
     <footer>
