@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Evidence Integrity System</title>
+</head>
+<body>
+
+    <header>
+        <h1>Digital Evidence Integrity System</h1>
+        <p>Secure Digital Evidence Management</p>
+    </header>
+
+    <main>
+        <h2>Welcome to DEIS</h2>
+        <p>Protect, encrypt, and verify your digital evidence.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <h2>Upload Digital Evidence</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="evidence" required>
+            <button type="submit">Upload Evidence</button>
+        </form>
+
+        <hr>
+
+        <h2>Security Features</h2>
+        <h3>SHA-256 Hashing</h3>
+        <p>Generate unique digital fingerprints for evidence files.</p>
+
+        <h3>AES-256-GCM Encryption</h3>
+        <p>Secure evidence through authenticated encryption.</p>
+
+        <h3>RSA Digital Signatures</h3>
+        <p>Verify evidence authenticity and integrity.</p>
+
+        <hr>
+
+        <h2>Evidence Records</h2>
+
+        {% if records %}
+            {% for record in records %}
+                <section>
+                    <h3>{{ record["filename"] }}</h3>
+                    <p><strong>ID:</strong> {{ record["id"] }}</p>
+                    <p><strong>SHA-256:</strong> {{ record["file_hash"] }}</p>
+                    <p><strong>Uploaded:</strong> {{ record["created_at"] }}</p>
+
+                    {% if record["stored_filename"] %}
+                        <form method="POST"
+                              action="{{ url_for('main.verify_evidence', evidence_id=record['id']) }}">
+                            <button type="submit">Verify Evidence</button>
+                        </form>
+                    {% else %}
+                        <p>Re-upload this older evidence to enable verification.</p>
+                    {% endif %}
+                </section>
+                <hr>
+            {% endfor %}
+        {% else %}
+            <p>No evidence uploaded yet.</p>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>Digital Evidence Integrity System | DEIS</p>
+    </footer>
+
+</body>
+</html>

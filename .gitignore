@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.pem
+*.key
+instance/
+encrypted.bin
+decrypted.txt
+sample.txt
+
+instance/encryption.key
+
+
+test_evidence.txt
+routes_backup.py
+
