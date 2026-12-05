@@ -46,6 +46,27 @@ DEIS is a Python-based web application designed to protect digital evidence usin
 - AES-256-GCM
 - RSA-PSS with SHA-256
 
+
+## Secure Key Management (M9)
+
+DEIS uses a password-protected encrypted key vault.
+
+### Security Components
+
+- AES-256-GCM protects stored cryptographic keys.
+- Scrypt derives the vault encryption key from the master password.
+- Python keyring integrates with Windows Credential Manager.
+- RSA private keys are stored inside the encrypted vault.
+- Existing cryptographic keys are preserved during migration.
+
+### Testing
+
+- Key vault creation and migration tests.
+- Existing vault reuse tests.
+- Wrong-password rejection tests.
+- Vault tampering detection tests.
+- Evidence verification after key migration.
+
 ## Academic Project
 
 This project is an academic prototype intended for local demonstration.
